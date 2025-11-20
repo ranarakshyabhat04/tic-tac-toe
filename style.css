@@ -1,0 +1,140 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #e74c3c; /* Red for X */
+    --secondary-color: #3498db; /* Blue for O */
+    --bg-color: #f4f7f6;
+    --board-bg: #fff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.game-container {
+    text-align: center;
+    background: var(--board-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Mode Selection Toggle */
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #eee;
+    padding: 5px;
+    border-radius: 25px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    background: transparent;
+    color: #777;
+    transition: all 0.3s ease;
+}
+
+.mode-btn.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.game-status {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    height: 1.5em; /* Prevent jumping when text changes */
+    font-weight: 500;
+}
+
+/* The Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+    aspect-ratio: 1; /* Keeps it square */
+}
+
+.cell {
+    background-color: #ecf0f1;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: inset 0 0 0 0 rgba(0,0,0,0.1);
+    user-select: none; /* Prevent text highlighting */
+}
+
+.cell:hover {
+    background-color: #e0e6e7;
+    transform: scale(0.98);
+}
+
+.cell.taken {
+    cursor: not-allowed;
+}
+
+/* Player Colors */
+.cell.x { color: var(--accent-color); }
+.cell.o { color: var(--secondary-color); }
+
+/* Restart Button */
+.game-restart {
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.game-restart:hover {
+    background-color: #1a252f;
+    transform: translateY(-2px);
+}
+
+.game-restart:active {
+    transform: translateY(0);
+}
+
+/* Win Animation */
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.cell span {
+    animation: popIn 0.3s ease-out forwards;
+    display: block;
+}

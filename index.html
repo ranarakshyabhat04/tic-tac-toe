@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - vs Computer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="game-container">
+        <h1>Tic Tac Toe</h1>
+        
+        <div class="mode-selector">
+            <button id="pvcBtn" class="mode-btn active">vs Computer</button>
+            <button id="pvpBtn" class="mode-btn">2 Players</button>
+        </div>
+
+        <div class="game-status">It's X's turn</div>
+        
+        <div class="game-grid">
+            <div data-index="0" class="cell"></div>
+            <div data-index="1" class="cell"></div>
+            <div data-index="2" class="cell"></div>
+            <div data-index="3" class="cell"></div>
+            <div data-index="4" class="cell"></div>
+            <div data-index="5" class="cell"></div>
+            <div data-index="6" class="cell"></div>
+            <div data-index="7" class="cell"></div>
+            <div data-index="8" class="cell"></div>
+        </div>
+        
+        <button class="game-restart">Restart Game</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
